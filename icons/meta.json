@@ -1,0 +1,179 @@
+{
+  "desk": {
+    "label": "工作台",
+    "group": "object"
+  },
+  "pages": {
+    "label": "多文档",
+    "group": "object"
+  },
+  "copy": {
+    "label": "复制",
+    "group": "action"
+  },
+  "chat": {
+    "label": "消息",
+    "group": "object"
+  },
+  "eye": {
+    "label": "查看",
+    "group": "ui"
+  },
+  "geometry": {
+    "label": "对齐标尺",
+    "group": "system"
+  },
+  "motion": {
+    "label": "动效曲线",
+    "group": "system"
+  },
+  "sun": {
+    "label": "日间",
+    "group": "ui"
+  },
+  "moon": {
+    "label": "夜间",
+    "group": "ui"
+  },
+  "keyboard": {
+    "label": "键盘",
+    "group": "system"
+  },
+  "phone": {
+    "label": "移动设备",
+    "group": "system"
+  },
+  "save": {
+    "label": "保存",
+    "group": "action"
+  },
+  "system": {
+    "label": "架构模块",
+    "group": "system"
+  },
+  "inspect": {
+    "label": "检查扫描",
+    "group": "system"
+  },
+  "code": {
+    "label": "代码",
+    "group": "system"
+  },
+  "search": {
+    "label": "搜索",
+    "group": "nav"
+  },
+  "right": {
+    "label": "右箭头",
+    "group": "nav"
+  },
+  "left": {
+    "label": "左箭头",
+    "group": "nav"
+  },
+  "next": {
+    "label": "前进",
+    "group": "nav"
+  },
+  "back": {
+    "label": "返回",
+    "group": "nav"
+  },
+  "up": {
+    "label": "向上",
+    "group": "nav"
+  },
+  "down": {
+    "label": "向下",
+    "group": "nav"
+  },
+  "close": {
+    "label": "关闭",
+    "group": "action"
+  },
+  "check": {
+    "label": "确认",
+    "group": "action"
+  },
+  "undo": {
+    "label": "撤销",
+    "group": "action"
+  },
+  "reset": {
+    "label": "重置",
+    "group": "action"
+  },
+  "edit": {
+    "label": "编辑",
+    "group": "action"
+  },
+  "folder": {
+    "label": "文件夹",
+    "group": "object"
+  },
+  "page": {
+    "label": "文档",
+    "group": "object"
+  },
+  "link": {
+    "label": "引用链接",
+    "group": "object"
+  },
+  "more": {
+    "label": "更多",
+    "group": "action"
+  },
+  "panel": {
+    "label": "侧栏",
+    "group": "nav"
+  },
+  "menu": {
+    "label": "菜单",
+    "group": "nav"
+  },
+  "download": {
+    "label": "下载",
+    "group": "action"
+  },
+  "plus": {
+    "label": "新建",
+    "group": "action"
+  },
+  "alert": {
+    "label": "警告",
+    "group": "ui"
+  },
+  "pin": {
+    "label": "固定",
+    "group": "action"
+  },
+  "sparkle": {
+    "label": "智能",
+    "group": "ui"
+  },
+  "trash": {
+    "label": "删除",
+    "group": "action"
+  },
+  "play": {
+    "label": "播放",
+    "group": "action",
+    "note": "三角形视觉重心偏左，路径已向右微调 1 单位以实现光学居中"
+  },
+  "move": {
+    "label": "移动",
+    "group": "action"
+  },
+  "book": {
+    "label": "手册",
+    "group": "object"
+  },
+  "palette": {
+    "label": "主题配色",
+    "group": "ui"
+  },
+  "expand": {
+    "label": "展开全屏",
+    "group": "nav"
+  }
+}

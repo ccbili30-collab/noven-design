@@ -1,0 +1,146 @@
+/* Noven Design · 通用基础控件样式（零业务耦合、全部消费 --nd-* 令牌） */
+
+.nd, .nd *, .nd *::before, .nd *::after { box-sizing: border-box; }
+.nd [hidden] { display: none !important; }
+.nd :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.nd :where(button, a, [tabindex], input, textarea, select):focus-visible {
+  outline: 2px solid var(--nd-focus);
+  outline-offset: 2px;
+}
+.nd :where(button) { cursor: pointer; touch-action: manipulation; }
+.nd button:disabled, .nd button[aria-disabled="true"] { opacity: .48; cursor: not-allowed; }
+.nd :where(a) { color: var(--nd-accent-text); text-underline-offset: .22em; }
+
+.nd .nd-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: none;
+}
+
+.nd .nd-icon {
+  display: block; flex: none;
+  width: var(--nd-icon); height: var(--nd-icon);
+  pointer-events: none;
+}
+
+.nd .nd-tools {
+  display: inline-flex; gap: var(--nd-gap); align-items: center; vertical-align: middle;
+}
+
+.nd .nd-btn, .nd .nd-options button {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--nd-hit); min-width: var(--nd-hit); flex: none;
+  padding: 5px 12px; gap: 7px;
+  color: var(--nd-text); background: transparent; border: none;
+  border-radius: var(--nd-radius);
+  font-size: var(--nd-text-sm); font-weight: 500; line-height: 1.4; white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--nd-t-micro) var(--nd-ease-out),
+              color var(--nd-t-micro) var(--nd-ease-out),
+              border-color var(--nd-t-micro) var(--nd-ease-out);
+}
+.nd .nd-btn[data-nd-symbol] { padding: 0; }
+.nd .nd-btn[data-kind="outline"] {
+  background: var(--nd-surface);
+  box-shadow: inset 0 0 0 1px var(--nd-line);
+  color: var(--nd-ink);
+}
+.nd .nd-btn[data-kind="primary"] {
+  color: var(--nd-on-accent);
+  background: var(--nd-accent);
+  font-weight: 600;
+}
+.nd .nd-btn[data-kind="danger"] {
+  color: var(--nd-danger);
+}
+@media (hover: hover) {
+  .nd .nd-btn:not(:disabled):not([aria-disabled="true"]):hover { background: var(--nd-hover); }
+  .nd .nd-btn[data-kind="outline"]:not(:disabled):hover {
+    background: var(--nd-surface-2);
+    box-shadow: inset 0 0 0 1px var(--nd-muted);
+  }
+  .nd .nd-btn[data-kind="primary"]:not(:disabled):hover { background: var(--nd-accent-hover); }
+  .nd .nd-btn[data-kind="danger"]:not(:disabled):hover { background: var(--nd-danger-bg); }
+}
+.nd .nd-btn[aria-expanded="true"],
+.nd .nd-btn[aria-pressed="true"],
+.nd .nd-btn:not(:disabled):active {
+  color: var(--nd-accent-text);
+  background: var(--nd-tint);
+}
+.nd .nd-btn[data-kind="primary"]:not(:disabled):active {
+  color: var(--nd-on-accent);
+  background: var(--nd-accent-hover);
+}
+
+.nd .nd-options {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border-radius: calc(var(--nd-radius) + 3px);
+  background: var(--nd-control-bg);
+  border: 1px solid var(--nd-border);
+}
+.nd .nd-options button {
+  min-height: max(28px, calc(var(--nd-hit) - 4px));
+  padding: 3px 10px;
+  color: var(--nd-muted);
+  font-size: var(--nd-text-xs);
+}
+.nd .nd-options [aria-pressed="true"] {
+  background: var(--nd-control-active);
+  color: var(--nd-ink);
+  font-weight: 600;
+  box-shadow: var(--nd-edge), inset 0 0 0 1px var(--nd-border);
+}
+
+.nd .nd-input {
+  display: block; width: 100%; min-width: 0; min-height: max(var(--nd-hit), 36px);
+  background: var(--nd-surface); color: var(--nd-ink);
+  font-size: var(--nd-text-sm);
+  padding: 7px 11px;
+  border: 1px solid var(--nd-line);
+  border-radius: var(--nd-radius);
+  line-height: 1.6;
+}
+.nd textarea.nd-input { resize: vertical; min-height: 5.5em; }
+.nd .nd-input::placeholder { color: var(--nd-muted); }
+
+.nd .nd-alert {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--nd-radius);
+  font-size: var(--nd-text-sm);
+  background: var(--nd-danger-bg);
+  color: var(--nd-danger);
+  border: 1px solid var(--nd-danger-border);
+}
+
+.nd .nd-menu {
+  position: fixed; inset: auto; margin: 0; padding: 5px;
+  min-width: min(176px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px); max-width: calc(100vw - 24px);
+  overflow: auto; overscroll-behavior: contain; z-index: 10000;
+  color: var(--nd-ink); background: var(--nd-surface);
+  border: 1px solid var(--nd-border);
+  box-shadow: var(--nd-shadow);
+  border-radius: calc(var(--nd-radius) + 3px);
+}
+.nd .nd-menu .nd-btn {
+  width: 100%; justify-content: flex-start; gap: 10px;
+  min-height: max(34px, var(--nd-hit)); white-space: normal; text-align: start;
+}
+.nd .nd-menu-sep {
+  height: 1px; margin: 4px 6px; background: var(--nd-border);
+}
+
+.nd .nd-tip {
+  position: fixed; inset: auto; margin: 0; padding: 5px 9px;
+  z-index: 10001; pointer-events: none;
+  color: var(--nd-surface); background: var(--nd-ink);
+  font: 500 var(--nd-text-xs)/1.5 var(--nd-font);
+  border-radius: var(--nd-radius-sm); border: 0;
+  max-width: min(22em, calc(100vw - 24px)); overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .nd :is(.nd-btn, .nd-options button, .nd-menu) { border: 1px solid ButtonText; }
+  .nd :is([aria-pressed="true"], [aria-current="page"]) { outline: 2px solid Highlight; }
+}

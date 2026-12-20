@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Noven Design · 通用前端设计体系</title>
+  <link rel="stylesheet" href="tokens/tokens.css">
+  <link rel="stylesheet" href="primitives/controls.css">
+  <link rel="stylesheet" href="site/site.css">
+</head>
+<body class="nd" data-theme="neutral" data-mode="light">
+  <header class="nd-topbar">
+    <div class="nd-shell nd-topbar-inner">
+      <a class="nd-brand" href="#top" aria-label="Noven Design 首页">
+        <span class="nd-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 13V3l10 10V3"/>
+          </svg>
+        </span>
+        <span>Noven Design</span>
+        <span class="nd-brand-ver">v0.1</span>
+      </a>
+
+      <nav class="nd-nav" aria-label="页面导航">
+        <a href="#principles">七条原则</a>
+        <a href="#demos">正反对比</a>
+        <a href="#icons">图标库</a>
+        <a href="#adopt">接入底座</a>
+      </nav>
+
+      <div class="nd-bar-controls">
+        <div id="theme-switcher"></div>
+        <div id="mode-toggle"></div>
+      </div>
+    </div>
+    <nav class="nd-mobile-nav" aria-label="移动端页面导航">
+      <div class="nd-shell nd-mobile-nav-inner">
+        <a href="#principles">七条原则</a>
+        <a href="#demos">正反对比</a>
+        <a href="#icons">图标库</a>
+        <a href="#adopt">接入底座</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="nd-shell">
+    <section class="nd-hero">
+      <div class="nd-hero-copy">
+        <p class="nd-eyebrow">OPEN DESIGN &amp; ENGINEERING SYSTEM</p>
+        <h1>从底层公理出发，长出任何界面体系。</h1>
+        <p class="nd-lead">
+          一套脱离具体产品的个人前端底座——沉淀 7 条跨行业通用原则、零依赖交互原语与可扩展 SVG 图标库。换皮肤、换行业、发展任何全新物理隐喻，直接从这里起跑。
+        </p>
+      </div>
+      <div class="nd-hero-meta" aria-label="体系特征">
+        <span class="nd-chip"><i class="nd-chip-dot"></i>零框架绑定</span>
+        <span class="nd-chip"><i class="nd-chip-dot"></i>语义令牌一键换肤</span>
+        <span class="nd-chip"><i class="nd-chip-dot"></i>可扩展 SVG 图标库</span>
+      </div>
+    </section>
+
+    <!-- 一、七条底层原则（首屏即见，30 秒扫完全局） -->
+    <section id="principles" class="nd-section" aria-labelledby="principles-h">
+      <div class="nd-sec-head">
+        <div>
+          <h2 id="principles-h">七条底层原则</h2>
+          <p class="nd-sec-sub">不绑任何具体产品形态。每一条同时适用于工业软件、数据终端、编辑器或创作工作台。</p>
+        </div>
+        <div id="principles-actions"></div>
+      </div>
+      <div id="axioms-grid" class="nd-axioms"></div>
+    </section>
+
+    <!-- 二、正反例活体对比（一眼看懂，无需说明书） -->
+    <section id="demos" class="nd-section" aria-labelledby="demos-h">
+      <div class="nd-sec-head">
+        <div>
+          <h2 id="demos-h">活体正反对比</h2>
+          <p class="nd-sec-sub">原则落进代码前都是口号。直接动手点一下左侧反例与右侧底座的差别。</p>
+        </div>
+      </div>
+      <div id="demos-mount" class="nd-demos"></div>
+    </section>
+
+    <!-- 三、个人可扩展 SVG 图标库 -->
+    <section id="icons" class="nd-section" aria-labelledby="icons-h">
+      <div class="nd-sec-head">
+        <div>
+          <h2 id="icons-h">个人 SVG 图标库 <span id="icon-count" class="nd-brand-ver"></span></h2>
+          <p class="nd-sec-sub">统一 24×24 画框与 1.7px 线宽，每枚均为独立 <code>.svg</code> 源文件。后续新画图标放进目录即可自由选用。</p>
+        </div>
+        <div id="icon-head-actions"></div>
+      </div>
+
+      <div id="add-icon-drawer" class="nd-add-icon-panel" hidden>
+        <div class="nd-field">
+          <label for="new-icon-name">英文代号（如 gauge）</label>
+          <input id="new-icon-name" class="nd-input" placeholder="valve" autocomplete="off">
+        </div>
+        <div class="nd-field">
+          <label for="new-icon-label">中文别名</label>
+          <input id="new-icon-label" class="nd-input" placeholder="阀门" autocomplete="off">
+        </div>
+        <div class="nd-field">
+          <label for="new-icon-path">SVG 路径 d（或完整内部标签）</label>
+          <input id="new-icon-path" class="nd-input" value="M4 12h16M12 4v16M7 7l10 10M17 7 7 17" autocomplete="off">
+        </div>
+        <div id="new-icon-submit"></div>
+      </div>
+
+      <div class="nd-icon-inspector" id="icon-inspector"></div>
+
+      <div class="nd-icon-bar">
+        <input type="search" id="icon-search" class="nd-input nd-icon-search" placeholder="搜索图标（如 edit / 编辑 / 对齐）" aria-label="搜索图标">
+        <div class="nd-icon-filters">
+          <div id="icon-group-filter"></div>
+          <div id="icon-size-filter"></div>
+        </div>
+      </div>
+
+      <div id="icon-grid" class="nd-icon-grid" role="list"></div>
+    </section>
+
+    <!-- 四、从 Noven Design 长出新项目 -->
+    <section id="adopt" class="nd-section" aria-labelledby="adopt-h">
+      <div class="nd-sec-head">
+        <div>
+          <h2 id="adopt-h">从这里长出任何软件</h2>
+          <p class="nd-sec-sub">守住不变的底层原语与原则，按新产品自由换肤、选图标、发明领域物理体系。</p>
+        </div>
+        <div id="inspect-actions"></div>
+      </div>
+      <div id="inspect-result" class="nd-log-strip" style="margin-bottom:16px" hidden></div>
+
+      <div class="nd-arch-grid">
+        <article class="nd-arch-card">
+          <span class="nd-axiom-num">LAYER 01</span>
+          <h3>不变的公共底座</h3>
+          <p>引入 <code>tokens.css</code>、<code>controls.css</code> 与交互原语，立刻获得输入法保护、故障隔离写入、3 图标工具条与键盘可达性。</p>
+        </article>
+        <article class="nd-arch-card">
+          <span class="nd-axiom-num">LAYER 02</span>
+          <h3>自由生长的皮肤与物理体系</h3>
+          <p>只需覆写 6 个语义色变量即可完成工业、医疗、金融或创作风格换肤；画布、节点图、时间轴或表格体系完全自由定义。</p>
+        </article>
+        <article class="nd-arch-card">
+          <span class="nd-axiom-num">LAYER 03</span>
+          <h3>个人 SVG 图标持续沉淀</h3>
+          <p>将新设计的 24×24 图标放入 <code>icons/svg/</code> 并运行 <code>node scripts/sync-icons.mjs</code>，全站立即可用，跨项目直接带走。</p>
+        </article>
+      </div>
+
+      <div class="nd-code-box">
+        <div class="nd-code-head">
+          <span>3 行接入任意新项目（零构建、原生 / React / Vue 通用）</span>
+          <div id="copy-snippet-btn"></div>
+        </div>
+        <pre id="adopt-code">&lt;link rel="stylesheet" href="noven-design/tokens/tokens.css"&gt;
+&lt;link rel="stylesheet" href="noven-design/primitives/controls.css"&gt;
+&lt;script src="noven-design/icons/registry.js"&gt;&lt;/script&gt;
+&lt;script src="noven-design/primitives/behavior.js"&gt;&lt;/script&gt;
+&lt;script src="noven-design/primitives/controls.js"&gt;&lt;/script&gt;
+&lt;script src="noven-design/scripts/inspect.js"&gt;&lt;/script&gt;
+
+&lt;!-- 1. 覆写品牌语义色（无需改任何控件样式） --&gt;
+&lt;style&gt;
+  .nd[data-theme="my-cad"] { --nd-accent: #0369a1; --nd-on-accent: #fff; --nd-radius: 4px; }
+&lt;/style&gt;
+
+&lt;!-- 2. 调用原语、扩展图标、运行体检 --&gt;
+&lt;script&gt;
+  NovenDesign.confirmInput(inputEl, submitFn);       // 输入法选字保护
+  NovenDesign.icons.register('valve', 'M4 12h16');   // 自由扩展新图标
+  NovenDesign.inspect(document);                     // 浏览器只读几何体检
+&lt;/script&gt;
+
+# 3. CI / 本地运行静态反腐化闸门（大一统 + 向上革命）
+node noven-design/scripts/check-anti-rot.mjs --root ./src --allow src/tokens.css</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nd-shell nd-footer">
+    <span>Noven Design · 开源通用前端设计体系</span>
+    <span style="display:flex;gap:16px">
+      <a href="PRINCIPLES.md">七条原则 PRINCIPLES.md</a>
+      <a href="RULES.md">项目开发红线 RULES.md</a>
+    </span>
+  </footer>
+
+  <script src="icons/registry.js"></script>
+  <script src="primitives/behavior.js"></script>
+  <script src="primitives/controls.js"></script>
+  <script src="scripts/inspect.js"></script>
+  <script src="site/site.js"></script>
+</body>
+</html>

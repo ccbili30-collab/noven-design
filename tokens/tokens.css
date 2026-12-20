@@ -1,0 +1,234 @@
+/* Noven Design · 语义样式令牌底座（主题无关、跨行业通用）
+ * 任何项目只需覆写 --nd-accent 等少量语义变量，即可在不破坏层级与对比度的前提下换肤。 */
+
+.nd {
+  color-scheme: light;
+
+  /* 1. 默认皮肤：中性工程（Neutral） */
+  --nd-bg: #f6f7f8;
+  --nd-surface: #ffffff;
+  --nd-surface-2: #eef0f2;
+  --nd-control-bg: #ebedf0;
+  --nd-control-active: #ffffff;
+  --nd-hover: #eaedf0;
+  --nd-ink: #111315;
+  --nd-text: #343a40;
+  --nd-muted: #606972;
+  --nd-border: #e1e5e9;
+  --nd-line: #c9d0d7;
+
+  --nd-accent: #111315;
+  --nd-accent-hover: #2b3036;
+  --nd-on-accent: #ffffff;
+  --nd-tint: #eceff2;
+  --nd-accent-text: #111315;
+  --nd-focus: #0f766e;
+
+  --nd-danger: #b42318;
+  --nd-danger-bg: #fef3f2;
+  --nd-danger-border: #fecdca;
+  --nd-ok: #067647;
+  --nd-ok-bg: #ecfdf3;
+  --nd-ok-border: #abefc6;
+
+  --nd-scrim: rgb(17 19 21 / .36);
+  --nd-shade: rgb(17 19 21 / .07);
+  --nd-edge: 0 1px 2px var(--nd-shade);
+  --nd-shadow: 0 2px 6px var(--nd-shade), 0 14px 32px -10px rgb(17 19 21 / .14);
+
+  /* 2. 排版与几何阶梯 */
+  --nd-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --nd-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --nd-text-xs: .75rem;
+  --nd-text-sm: .875rem;
+  --nd-text-base: 1rem;
+  --nd-radius-sm: 6px;
+  --nd-radius: 8px;
+  --nd-radius-lg: 14px;
+  --nd-hit: 32px;
+  --nd-icon: 16px;
+  --nd-gap: 4px;
+
+  /* 3. 动效节拍与共用曲线（大一统） */
+  --nd-t-micro: 120ms;
+  --nd-t-fade: 140ms;
+  --nd-t-snap: 160ms;
+  --nd-t-switch: 180ms;
+  --nd-t-panel: 220ms;
+  --nd-t-hint: 420ms;
+  --nd-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --nd-ease-in: cubic-bezier(.4, 0, .2, 1);
+
+  font: 400 var(--nd-text-base)/1.6 var(--nd-font);
+  color: var(--nd-ink);
+  background: var(--nd-bg);
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+.nd[data-mode="dark"] {
+  color-scheme: dark;
+  --nd-bg: #0b0d0f;
+  --nd-surface: #13161a;
+  --nd-surface-2: #1b2026;
+  --nd-control-bg: #0f1216;
+  --nd-control-active: #252c35;
+  --nd-hover: #222830;
+  --nd-ink: #f1f3f5;
+  --nd-text: #cfd5dc;
+  --nd-muted: #8b95a0;
+  --nd-border: #252b32;
+  --nd-line: #3a434d;
+
+  --nd-accent: #f1f3f5;
+  --nd-accent-hover: #d8dee4;
+  --nd-on-accent: #0b0d0f;
+  --nd-tint: #20262d;
+  --nd-accent-text: #f1f3f5;
+  --nd-focus: #2dd4bf;
+
+  --nd-danger: #fda29b;
+  --nd-danger-bg: #2c1617;
+  --nd-danger-border: #552325;
+  --nd-ok: #75e0a7;
+  --nd-ok-bg: #10261c;
+  --nd-ok-border: #1e4b36;
+
+  --nd-scrim: rgb(0 0 0 / .58);
+  --nd-shade: rgb(0 0 0 / .32);
+  --nd-shadow: 0 2px 8px rgb(0 0 0 / .4), 0 18px 40px -12px rgb(0 0 0 / .6);
+}
+
+/* 可选跨行业皮肤预设：仅改语义变量，证明底层结构与具体领域完全解耦 */
+
+/* 皮肤 2：工业终端（Industrial · 精密硬件/控制软件） */
+.nd[data-theme="industrial"] {
+  --nd-bg: #f1f4f8;
+  --nd-surface: #ffffff;
+  --nd-surface-2: #e6ecf3;
+  --nd-hover: #dde5ef;
+  --nd-ink: #0f172a;
+  --nd-text: #334155;
+  --nd-muted: #5c6c80;
+  --nd-border: #d5dde7;
+  --nd-line: #b6c3d2;
+  --nd-accent: #0369a1;
+  --nd-accent-hover: #075985;
+  --nd-on-accent: #ffffff;
+  --nd-tint: #e0f2fe;
+  --nd-accent-text: #0369a1;
+  --nd-focus: #0369a1;
+  --nd-radius-sm: 3px;
+  --nd-radius: 4px;
+  --nd-radius-lg: 6px;
+}
+.nd[data-theme="industrial"][data-mode="dark"] {
+  --nd-bg: #090e14;
+  --nd-surface: #111923;
+  --nd-surface-2: #182330;
+  --nd-control-bg: #0b1118;
+  --nd-control-active: #223246;
+  --nd-hover: #1f2d3d;
+  --nd-ink: #e6eef7;
+  --nd-text: #c2d0e0;
+  --nd-muted: #8296ad;
+  --nd-border: #223244;
+  --nd-line: #344a63;
+  --nd-accent: #22a7e5;
+  --nd-accent-hover: #48b9ee;
+  --nd-on-accent: #041c2c;
+  --nd-tint: #102a3f;
+  --nd-accent-text: #7dd3fc;
+  --nd-focus: #38bdf8;
+}
+
+/* 皮肤 3：晴日薄荷（Mint · 清爽创作工作台） */
+.nd[data-theme="mint"] {
+  --nd-bg: #f7fcf9;
+  --nd-surface: #ffffff;
+  --nd-surface-2: #eef7f3;
+  --nd-hover: #e5f3ec;
+  --nd-ink: #132d25;
+  --nd-text: #2e4a41;
+  --nd-muted: #566e66;
+  --nd-border: #d7e6e0;
+  --nd-line: #bdd4cb;
+  --nd-accent: #14cba3;
+  --nd-accent-hover: #25d8b1;
+  --nd-on-accent: #062e22;
+  --nd-tint: #dafaf1;
+  --nd-accent-text: #006851;
+  --nd-focus: #00826b;
+}
+.nd[data-theme="mint"][data-mode="dark"] {
+  --nd-bg: #0d1814;
+  --nd-surface: #14241e;
+  --nd-surface-2: #1c3129;
+  --nd-control-bg: #0f1d18;
+  --nd-control-active: #244035;
+  --nd-hover: #233c33;
+  --nd-ink: #ecf7f2;
+  --nd-text: #cde0d8;
+  --nd-muted: #90aba0;
+  --nd-border: #294238;
+  --nd-line: #3d5c50;
+  --nd-accent: #2ee6b0;
+  --nd-accent-hover: #5bf0c4;
+  --nd-on-accent: #06291f;
+  --nd-tint: #143b2f;
+  --nd-accent-text: #75f2ce;
+  --nd-focus: #5debc5;
+}
+
+/* 皮肤 4：纸墨阅读（Paper · 出版/文档/知识工具） */
+.nd[data-theme="paper"] {
+  --nd-bg: #f6f2ea;
+  --nd-surface: #fdfbf7;
+  --nd-surface-2: #ede7db;
+  --nd-hover: #e6dfd2;
+  --nd-ink: #1f1b16;
+  --nd-text: #3e372e;
+  --nd-muted: #6e6457;
+  --nd-border: #e2dacd;
+  --nd-line: #cabfa9;
+  --nd-accent: #8c4a27;
+  --nd-accent-hover: #733b1d;
+  --nd-on-accent: #fffaf5;
+  --nd-tint: #f2e4d6;
+  --nd-accent-text: #7a3d1d;
+  --nd-focus: #8c4a27;
+}
+.nd[data-theme="paper"][data-mode="dark"] {
+  --nd-bg: #141210;
+  --nd-surface: #1d1a17;
+  --nd-surface-2: #26221e;
+  --nd-control-bg: #161411;
+  --nd-control-active: #332d27;
+  --nd-hover: #302a25;
+  --nd-ink: #f2ece3;
+  --nd-text: #d6cdc0;
+  --nd-muted: #9a8f81;
+  --nd-border: #312b25;
+  --nd-line: #494037;
+  --nd-accent: #d98c5f;
+  --nd-accent-hover: #e4a37d;
+  --nd-on-accent: #1d1109;
+  --nd-tint: #322217;
+  --nd-accent-text: #ebb08c;
+  --nd-focus: #d98c5f;
+}
+
+@media (pointer: coarse) {
+  .nd { --nd-hit: 44px; --nd-icon: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd {
+    --nd-t-micro: 0s;
+    --nd-t-fade: 0s;
+    --nd-t-snap: 0s;
+    --nd-t-switch: 0s;
+    --nd-t-panel: 0s;
+  }
+}
