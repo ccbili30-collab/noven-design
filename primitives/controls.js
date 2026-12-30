@@ -102,13 +102,21 @@
   function menu(anchor, choices, owner) {
     const box = document.createElement('div');
     box.className = 'nd-menu';
+    box.dataset.ndOverlay = 'menu';
     box.setAttribute('role', 'menu');
     box.setAttribute('aria-label', anchor.getAttribute('aria-label'));
+    const focusRestore = root.FocusRestore ? root.FocusRestore() : null;
+    focusRestore?.capture(anchor);
     function close(restore = true) {
       owner.abort();
       box.remove();
       anchor.setAttribute('aria-expanded', 'false');
-      if (restore && anchor.isConnected) anchor.focus({ preventScroll: true });
+      if (restore) {
+        if (focusRestore) focusRestore.restore();
+        else if (anchor.isConnected) anchor.focus({ preventScroll: true });
+      } else {
+        focusRestore?.clear();
+      }
     }
     const normal = choices.filter(item => item.kind !== 'danger');
     const dangerous = choices.filter(item => item.kind === 'danger');
@@ -180,6 +188,7 @@
         if (more.getAttribute('aria-expanded') === 'true') return dismiss();
         dismiss = menu(more, rest, new AbortController());
       }, { icon: 'more', symbol: true });
+      more.dataset.ndToggle = '';
       more.setAttribute('aria-haspopup', 'menu');
       more.setAttribute('aria-expanded', 'false');
       row.append(more);

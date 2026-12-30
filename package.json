@@ -1,7 +1,7 @@
 {
   "name": "noven-design",
-  "version": "0.1.0",
-  "description": "一套脱离具体产品的通用前端设计体系：七条底层原则、零依赖交互原语、可扩展个人 SVG 图标库与反腐化闸门。",
+  "version": "0.2.0",
+  "description": "一套脱离具体产品的通用前端设计体系：七条底层原则、四容器槽位规范、零依赖交互与共享几何变形原语、可扩展个人 SVG 图标库与四层反腐化闸门。",
   "license": "MIT",
   "homepage": "https://ccbili30-collab.github.io/noven-design/",
   "repository": {
@@ -20,6 +20,7 @@
   ],
   "files": [
     "PRINCIPLES.md",
+    "SHELL-SLOTS.md",
     "RULES.md",
     "tokens/",
     "primitives/",
@@ -30,7 +31,7 @@
   ],
   "scripts": {
     "sync-icons": "node scripts/sync-icons.mjs",
-    "check": "node scripts/check-anti-rot.mjs --root . --allow tokens/tokens.css --skip scripts",
+    "check": "node scripts/check-anti-rot.mjs --root . --allow tokens/tokens.css --skip scripts --strict",
     "test": "node --test tests/behavior.test.mjs"
   },
   "engines": {

@@ -140,7 +140,70 @@
   max-width: min(22em, calc(100vw - 24px)); overflow-wrap: anywhere;
 }
 
+/* 跨状态刚体开合锚点与 4 容器槽位骨架（全部消费 --nd-* 语义令牌） */
+.nd [data-nd-toggle] {
+  flex: none;
+  transform: none;
+}
+
+.nd .nd-panel {
+  background: var(--nd-surface);
+  color: var(--nd-ink);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  box-shadow: var(--nd-shadow);
+}
+
+.nd .nd-notice-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 12px;
+  background: var(--nd-surface);
+  color: var(--nd-text);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  font-size: var(--nd-text-xs);
+  line-height: 1.5;
+}
+
+.nd .nd-slot-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  background: var(--nd-bg);
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  overflow: hidden;
+}
+.nd [data-nd-slot="rail"] {
+  grid-row: 1 / -1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 8px;
+  background: var(--nd-surface);
+  border-right: 1px solid var(--nd-border);
+}
+.nd [data-nd-slot="header"] {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 12px;
+  background: var(--nd-surface);
+  border-bottom: 1px solid var(--nd-border);
+}
+.nd [data-nd-slot="surface"] {
+  position: relative;
+  min-width: 0; min-height: 0;
+  padding: 12px;
+  background: var(--nd-bg);
+}
+.nd [data-nd-slot="dock"] {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 6px 12px;
+  background: var(--nd-surface);
+  border-top: 1px solid var(--nd-border);
+  font-size: var(--nd-text-xs);
+  color: var(--nd-muted);
+}
+
 @media (forced-colors: active) {
-  .nd :is(.nd-btn, .nd-options button, .nd-menu) { border: 1px solid ButtonText; }
+  .nd :is(.nd-btn, .nd-options button, .nd-menu, .nd-panel) { border: 1px solid ButtonText; }
   .nd :is([aria-pressed="true"], [aria-current="page"]) { outline: 2px solid Highlight; }
 }

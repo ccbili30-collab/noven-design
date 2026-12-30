@@ -18,7 +18,7 @@
           </svg>
         </span>
         <span>Noven Design</span>
-        <span class="nd-brand-ver">v0.1</span>
+        <span class="nd-brand-ver">v0.2</span>
       </a>
 
       <nav class="nd-nav" aria-label="页面导航">
@@ -49,13 +49,13 @@
         <p class="nd-eyebrow">OPEN DESIGN &amp; ENGINEERING SYSTEM</p>
         <h1>从底层公理出发，长出任何界面体系。</h1>
         <p class="nd-lead">
-          一套脱离具体产品的个人前端底座——沉淀 7 条跨行业通用原则、零依赖交互原语与可扩展 SVG 图标库。换皮肤、换行业、发展任何全新物理隐喻，直接从这里起跑。
+          一套脱离具体产品的个人前端底座——沉淀 7 条跨行业通用原则、4 容器槽位规范、零依赖交互与几何变形原语、可扩展 SVG 图标库与自动防腐化闸门。换皮肤、换行业、发展任何全新物理隐喻，直接从这里起跑。
         </p>
       </div>
       <div class="nd-hero-meta" aria-label="体系特征">
         <span class="nd-chip"><i class="nd-chip-dot"></i>零框架绑定</span>
-        <span class="nd-chip"><i class="nd-chip-dot"></i>语义令牌一键换肤</span>
-        <span class="nd-chip"><i class="nd-chip-dot"></i>可扩展 SVG 图标库</span>
+        <span class="nd-chip"><i class="nd-chip-dot"></i>4 层防腐化闸门</span>
+        <span class="nd-chip"><i class="nd-chip-dot"></i>共享几何变形原语</span>
       </div>
     </section>
 
@@ -135,30 +135,31 @@
       <div class="nd-arch-grid">
         <article class="nd-arch-card">
           <span class="nd-axiom-num">LAYER 01</span>
-          <h3>不变的公共底座</h3>
-          <p>引入 <code>tokens.css</code>、<code>controls.css</code> 与交互原语，立刻获得输入法保护、故障隔离写入、3 图标工具条与键盘可达性。</p>
+          <h3>不变的交互与变形底座</h3>
+          <p>引入 <code>tokens.css</code>、<code>behavior.js</code>、<code>morph.js</code> 与 <code>controls.js</code>，立刻获得开合锚点、焦点归位、用户焦点锁、输入法保护与共享几何变形。</p>
         </article>
         <article class="nd-arch-card">
           <span class="nd-axiom-num">LAYER 02</span>
-          <h3>自由生长的皮肤与物理体系</h3>
-          <p>只需覆写 6 个语义色变量即可完成工业、医疗、金融或创作风格换肤；画布、节点图、时间轴或表格体系完全自由定义。</p>
+          <h3>4 容器槽位与自由皮肤</h3>
+          <p>按 <code>SHELL-SLOTS.md</code> 守住主轴骨架、顶栏、核心面与底部工作条边界；覆写 6 个语义色变量即可完成跨行业换肤与全新物理体系演进。</p>
         </article>
         <article class="nd-arch-card">
           <span class="nd-axiom-num">LAYER 03</span>
-          <h3>个人 SVG 图标持续沉淀</h3>
-          <p>将新设计的 24×24 图标放入 <code>icons/svg/</code> 并运行 <code>node scripts/sync-icons.mjs</code>，全站立即可用，跨项目直接带走。</p>
+          <h3>自动防腐化闸门与体检</h3>
+          <p>静态闸门拦截黑户色值、私有曲线、悬浮孤岛与旧词回流；浏览器体检一键核验锚点位移、二次点击可逆性与图标上限。</p>
         </article>
       </div>
 
       <div class="nd-code-box">
         <div class="nd-code-head">
-          <span>3 行接入任意新项目（零构建、原生 / React / Vue 通用）</span>
+          <span>3 步接入任意新项目（零构建、原生 / React / Vue 通用）</span>
           <div id="copy-snippet-btn"></div>
         </div>
         <pre id="adopt-code">&lt;link rel="stylesheet" href="noven-design/tokens/tokens.css"&gt;
 &lt;link rel="stylesheet" href="noven-design/primitives/controls.css"&gt;
 &lt;script src="noven-design/icons/registry.js"&gt;&lt;/script&gt;
 &lt;script src="noven-design/primitives/behavior.js"&gt;&lt;/script&gt;
+&lt;script src="noven-design/primitives/morph.js"&gt;&lt;/script&gt;
 &lt;script src="noven-design/primitives/controls.js"&gt;&lt;/script&gt;
 &lt;script src="noven-design/scripts/inspect.js"&gt;&lt;/script&gt;
 
@@ -167,29 +168,32 @@
   .nd[data-theme="my-cad"] { --nd-accent: #0369a1; --nd-on-accent: #fff; --nd-radius: 4px; }
 &lt;/style&gt;
 
-&lt;!-- 2. 调用原语、扩展图标、运行体检 --&gt;
+&lt;!-- 2. 调用核心原语、共享几何变形与运行时体检 --&gt;
 &lt;script&gt;
-  NovenDesign.confirmInput(inputEl, submitFn);       // 输入法选字保护
-  NovenDesign.icons.register('valve', 'M4 12h16');   // 自由扩展新图标
-  NovenDesign.inspect(document);                     // 浏览器只读几何体检
+  NovenDesign.ToggleAnchor(btnEl, drawerEl);         // 0px 锚点开合 + Esc/点外/二次点击必收回
+  NovenDesign.morph.depth(cardEl, editorEl);         // 共享几何纵深展开（自动遵守减少动态）
+  const lock = NovenDesign.UserFocusLock();          // 用户焦点锁：后台事件禁抢焦点
+  NovenDesign.inspect(document, { probeToggles: true }); // 几何 + 锚点位移 + 悬浮孤岛体检
 &lt;/script&gt;
 
-# 3. CI / 本地运行静态反腐化闸门（大一统 + 向上革命）
-node noven-design/scripts/check-anti-rot.mjs --root ./src --allow src/tokens.css</pre>
+# 3. CI / 本地运行静态反腐化闸门（4 层防腐化 + 可选旧词守卫）
+node noven-design/scripts/check-anti-rot.mjs --root ./src --allow src/tokens.css --strict</pre>
       </div>
     </section>
   </main>
 
   <footer class="nd-shell nd-footer">
-    <span>Noven Design · 开源通用前端设计体系</span>
-    <span style="display:flex;gap:16px">
+    <span>Noven Design v0.2 · 开源通用前端设计体系</span>
+    <span style="display:flex;gap:16px;flex-wrap:wrap">
       <a href="PRINCIPLES.md">七条原则 PRINCIPLES.md</a>
+      <a href="SHELL-SLOTS.md">容器槽位 SHELL-SLOTS.md</a>
       <a href="RULES.md">项目开发红线 RULES.md</a>
     </span>
   </footer>
 
   <script src="icons/registry.js"></script>
   <script src="primitives/behavior.js"></script>
+  <script src="primitives/morph.js"></script>
   <script src="primitives/controls.js"></script>
   <script src="scripts/inspect.js"></script>
   <script src="site/site.js"></script>
